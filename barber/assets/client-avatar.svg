@@ -1,0 +1,17 @@
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo circular -->
+  <circle cx="25" cy="25" r="25" fill="#E8F4FD"/>
+
+  <!-- Silueta de persona -->
+  <g transform="translate(25, 15)">
+    <!-- Cabeza -->
+    <circle cx="0" cy="10" r="8" fill="#6B9BD2"/>
+    <!-- Cabello -->
+    <path d="M-8 5 Q0 2 8 5 Q6 0 0 3 Q-6 0 -8 5" fill="#4A7BC8"/>
+    <!-- Cuello -->
+    <rect x="-3" y="15" width="6" height="8" rx="3" fill="#6B9BD2"/>
+
+    <!-- Cuerpo -->
+    <rect x="-10" y="20" width="20" height="15" rx="3" fill="#FFFFFF"/>
+  </g>
+</svg>

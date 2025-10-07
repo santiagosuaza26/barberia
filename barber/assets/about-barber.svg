@@ -1,0 +1,92 @@
+<svg width="500" height="400" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo con gradiente cálido -->
+  <defs>
+    <linearGradient id="about-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F8F9FA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F5E6D3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="chair-gradient-about" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="500" height="400" fill="url(#about-bg)"/>
+
+  <!-- Silla de barbería clásica -->
+  <g transform="translate(150, 100)">
+    <!-- Respaldo alto capitoneado -->
+    <rect x="40" y="0" width="70" height="100" rx="10" fill="url(#chair-gradient-about)"/>
+    <!-- Detalles capitone -->
+    <circle cx="55" cy="20" r="4" fill="#654321"/>
+    <circle cx="75" cy="20" r="4" fill="#654321"/>
+    <circle cx="95" cy="20" r="4" fill="#654321"/>
+    <circle cx="55" cy="40" r="4" fill="#654321"/>
+    <circle cx="75" cy="40" r="4" fill="#654321"/>
+    <circle cx="95" cy="40" r="4" fill="#654321"/>
+    <circle cx="55" cy="60" r="4" fill="#654321"/>
+    <circle cx="75" cy="60" r="4" fill="#654321"/>
+    <circle cx="95" cy="60" r="4" fill="#654321"/>
+
+    <!-- Apoyabrazos -->
+    <rect x="20" y="90" width="110" height="12" rx="6" fill="url(#chair-gradient-about)"/>
+    <rect x="25" y="95" width="100" height="4" rx="2" fill="#DEB887"/>
+
+    <!-- Asiento -->
+    <ellipse cx="75" cy="110" rx="45" ry="15" fill="url(#chair-gradient-about)"/>
+    <ellipse cx="75" cy="108" rx="40" ry="12" fill="#DEB887"/>
+
+    <!-- Base y poste -->
+    <rect x="65" y="125" width="20" height="50" rx="10" fill="#654321"/>
+    <circle cx="75" cy="185" r="35" fill="#5D3A1A"/>
+    <circle cx="75" cy="185" r="25" fill="#654321"/>
+  </g>
+
+  <!-- Estación de trabajo -->
+  <g transform="translate(300, 150)">
+    <!-- Mostrador con espejo -->
+    <rect x="0" y="0" width="120" height="80" rx="8" fill="#2C3E50"/>
+    <!-- Espejo -->
+    <rect x="5" y="5" width="110" height="70" rx="5" fill="#E8F4FD"/>
+    <!-- Marco del espejo -->
+    <rect x="-5" y="-5" width="130" height="90" rx="10" fill="none" stroke="#8B4513" stroke-width="6"/>
+
+    <!-- Herramientas en el mostrador -->
+    <rect x="10" y="85" width="3" height="20" rx="1" fill="#C0C0C0"/>
+    <rect x="20" y="85" width="25" height="6" rx="3" fill="#2C3E50"/>
+    <circle cx="45" cy="90" r="4" fill="#4169E1"/>
+    <rect x="60" y="85" width="20" height="8" rx="4" fill="#8B4513"/>
+  </g>
+
+  <!-- Productos de barbería -->
+  <g transform="translate(80, 280)">
+    <!-- Botellas organizadas -->
+    <rect x="0" y="0" width="12" height="35" rx="2" fill="#4169E1"/>
+    <circle cx="6" cy="10" r="3" fill="rgba(255,255,255,0.4)"/>
+
+    <rect x="18" y="0" width="12" height="35" rx="2" fill="#32CD32"/>
+    <circle cx="24" cy="10" r="3" fill="rgba(255,255,255,0.4)"/>
+
+    <rect x="36" y="0" width="12" height="35" rx="2" fill="#E74C3C"/>
+    <circle cx="42" cy="10" r="3" fill="rgba(255,255,255,0.4)"/>
+
+    <!-- Toallas dobladas -->
+    <rect x="55" y="5" width="40" height="25" rx="3" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1"/>
+    <rect x="60" y="10" width="30" height="15" rx="2" fill="#F8F9FA"/>
+  </g>
+
+  <!-- Elementos decorativos -->
+  <g opacity="0.2">
+    <!-- Líneas geométricas -->
+    <path d="M0 50 Q250 80 500 60" stroke="#8B4513" stroke-width="2" fill="none"/>
+    <path d="M0 350 Q250 320 500 340" stroke="#8B4513" stroke-width="2" fill="none"/>
+
+    <!-- Círculos de fondo -->
+    <circle cx="450" cy="80" r="30" fill="none" stroke="#8B4513" stroke-width="2"/>
+    <circle cx="50" cy="320" r="25" fill="none" stroke="#8B4513" stroke-width="2"/>
+  </g>
+
+  <!-- Texto elegante -->
+  <text x="250" y="50" text-anchor="middle" fill="#8B4513" font-family="Inter, serif" font-size="18" font-weight="300" font-style="italic">Elegancia y tradición</text>
+</svg>

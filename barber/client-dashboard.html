@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Cliente - BarberConnect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header del Dashboard -->
+    <header class="dashboard-header">
+        <nav class="dashboard-navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="assets/logo.svg" alt="Cavalheiro Club for Men" class="logo-img">
+                    <span class="logo-text">BarberConnect</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                    <a href="index.html#servicios" class="nav-link">Servicios</a>
+                    <div class="nav-user">
+                        <span class="user-name">¡Hola, Juan!</span>
+                        <div class="user-menu">
+                            <a href="#" class="user-menu-item" id="profileBtn">
+                                <i class="fas fa-user"></i>
+                                Mi Perfil
+                            </a>
+                            <a href="#" class="user-menu-item" id="settingsBtn">
+                                <i class="fas fa-cog"></i>
+                                Configuración
+                            </a>
+                            <a href="#" class="user-menu-item" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Cerrar Sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar del Dashboard -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+            <h3>Mi Panel</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active" id="nav-appointments">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Agendar Cita</span>
+            </a>
+            <a href="#" class="sidebar-link" id="nav-my-appointments">
+                <i class="fas fa-calendar-check"></i>
+                <span>Mis Citas</span>
+            </a>
+            <a href="#" class="sidebar-link" id="nav-history">
+                <i class="fas fa-history"></i>
+                <span>Historial</span>
+            </a>
+            <a href="#" class="sidebar-link" id="nav-profile">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Contenido Principal del Dashboard -->
+    <main class="dashboard-main">
+        <!-- Sección Agendar Cita -->
+        <section class="dashboard-section active" id="appointments-section">
+            <div class="section-header">
+                <h2>Agendar Nueva Cita</h2>
+                <p>Selecciona el servicio, barbero y horario que prefieras</p>
+            </div>
+
+            <div class="appointment-form">
+                <div class="form-steps">
+                    <div class="step active" id="step-1">
+                        <span class="step-number">1</span>
+                        <span class="step-text">Seleccionar Servicio</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step-2">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Elegir Barbero</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step-3">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Confirmar Cita</span>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step-1-content">
+                    <h3>¿Qué servicio necesitas?</h3>
+                    <div class="services-grid">
+                        <div class="service-card" data-service="corte">
+                            <div class="service-icon">
+                                <i class="fas fa-cut"></i>
+                            </div>
+                            <h4>Corte de Cabello</h4>
+                            <p>Corte profesional con técnicas modernas</p>
+                            <span class="service-duration">45 min</span>
+                            <span class="service-price">$25.000</span>
+                        </div>
+                        <div class="service-card" data-service="barba">
+                            <div class="service-icon">
+                                <i class="fas fa-beard"></i>
+                            </div>
+                            <h4>Arreglo de Barba</h4>
+                            <p>Cuidado completo de barba</p>
+                            <span class="service-duration">30 min</span>
+                            <span class="service-price">$15.000</span>
+                        </div>
+                        <div class="service-card" data-service="facial">
+                            <div class="service-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <h4>Tratamiento Facial</h4>
+                            <p>Limpieza profunda y cuidado facial</p>
+                            <span class="service-duration">60 min</span>
+                            <span class="service-price">$30.000</span>
+                        </div>
+                        <div class="service-card" data-service="combo">
+                            <div class="service-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>Combo Completo</h4>
+                            <p>Corte + Barba + Facial</p>
+                            <span class="service-duration">90 min</span>
+                            <span class="service-price">$60.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step-2-content" style="display: none;">
+                    <h3>Elige tu barbero preferido</h3>
+                    <div class="barbers-grid">
+                        <div class="barber-card" data-barber="carlos">
+                            <img src="assets/barber-1.svg" alt="Carlos Rodríguez" class="barber-image">
+                            <div class="barber-info">
+                                <h4>Carlos Rodríguez</h4>
+                                <p class="barber-specialty">Especialista en cortes modernos</p>
+                                <div class="barber-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>(45 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="barber-card" data-barber="miguel">
+                            <img src="assets/barber-2.svg" alt="Miguel Santos" class="barber-image">
+                            <div class="barber-info">
+                                <h4>Miguel Santos</h4>
+                                <p class="barber-specialty">Experto en barba y styling</p>
+                                <div class="barber-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>(38 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="barber-card" data-barber="andres">
+                            <img src="assets/barber-3.svg" alt="Andrés López" class="barber-image">
+                            <div class="barber-info">
+                                <h4>Andrés López</h4>
+                                <p class="barber-specialty">Maestro del corte clásico</p>
+                                <div class="barber-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>(52 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step-3-content" style="display: none;">
+                    <h3>Confirma tu cita</h3>
+                    <div class="appointment-summary">
+                        <div class="summary-item">
+                            <strong>Servicio:</strong>
+                            <span id="summary-service">Corte de Cabello</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Barbero:</strong>
+                            <span id="summary-barber">Carlos Rodríguez</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Fecha y Hora:</strong>
+                            <span id="summary-datetime">Selecciona fecha y hora</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Precio:</strong>
+                            <span id="summary-price">$25.000</span>
+                        </div>
+                    </div>
+
+                    <div class="datetime-selector">
+                        <div class="date-selector">
+                            <label>Fecha:</label>
+                            <input type="date" id="appointment-date" min="">
+                        </div>
+                        <div class="time-selector">
+                            <label>Hora:</label>
+                            <select id="appointment-time">
+                                <option value="">Seleccionar hora</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="confirmation-actions">
+                        <button class="btn btn-secondary" id="back-to-barber">
+                            <i class="fas fa-arrow-left"></i>
+                            Anterior
+                        </button>
+                        <button class="btn btn-primary" id="confirm-appointment">
+                            <i class="fas fa-calendar-check"></i>
+                            Confirmar Cita
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step-navigation">
+                    <button class="btn btn-primary" id="next-step" style="display: none;">
+                        Siguiente
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Mis Citas -->
+        <section class="dashboard-section" id="my-appointments-section">
+            <div class="section-header">
+                <h2>Mis Citas</h2>
+                <p>Gestiona tus citas próximas y pasadas</p>
+            </div>
+
+            <div class="appointments-tabs">
+                <button class="tab-btn active" data-tab="upcoming">Próximas Citas</button>
+                <button class="tab-btn" data-tab="past">Citas Pasadas</button>
+            </div>
+
+            <div class="appointments-content" id="upcoming-appointments">
+                <div class="appointment-card">
+                    <div class="appointment-info">
+                        <h4>Corte de Cabello</h4>
+                        <p><i class="fas fa-user"></i> Carlos Rodríguez</p>
+                        <p><i class="fas fa-calendar"></i> 15 Octubre 2024 - 10:00 AM</p>
+                        <span class="appointment-status status-pending">Pendiente</span>
+                    </div>
+                    <div class="appointment-actions">
+                        <button class="btn btn-secondary btn-small">Reagendar</button>
+                        <button class="btn btn-danger btn-small">Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="appointment-card">
+                    <div class="appointment-info">
+                        <h4>Arreglo de Barba</h4>
+                        <p><i class="fas fa-user"></i> Miguel Santos</p>
+                        <p><i class="fas fa-calendar"></i> 22 Octubre 2024 - 3:00 PM</p>
+                        <span class="appointment-status status-confirmed">Confirmada</span>
+                    </div>
+                    <div class="appointment-actions">
+                        <button class="btn btn-secondary btn-small">Reagendar</button>
+                        <button class="btn btn-danger btn-small">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="appointments-content" id="past-appointments" style="display: none;">
+                <div class="appointment-card">
+                    <div class="appointment-info">
+                        <h4>Corte de Cabello + Barba</h4>
+                        <p><i class="fas fa-user"></i> Andrés López</p>
+                        <p><i class="fas fa-calendar"></i> 1 Octubre 2024 - 9:00 AM</p>
+                        <span class="appointment-status status-completed">Completada</span>
+                    </div>
+                    <div class="appointment-actions">
+                        <button class="btn btn-primary btn-small">Agendar de Nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Historial -->
+        <section class="dashboard-section" id="history-section">
+            <div class="section-header">
+                <h2>Historial de Servicios</h2>
+                <p>Revisa todos tus servicios anteriores</p>
+            </div>
+
+            <div class="history-list">
+                <div class="history-item">
+                    <div class="history-info">
+                        <h4>Corte de Cabello</h4>
+                        <p class="history-barber">Carlos Rodríguez</p>
+                        <p class="history-date">15 Septiembre 2024</p>
+                    </div>
+                    <div class="history-actions">
+                        <span class="history-price">$25.000</span>
+                        <button class="btn btn-primary btn-small">Agendar Similar</button>
+                    </div>
+                </div>
+
+                <div class="history-item">
+                    <div class="history-info">
+                        <h4>Tratamiento Facial</h4>
+                        <p class="history-barber">Miguel Santos</p>
+                        <p class="history-date">2 Septiembre 2024</p>
+                    </div>
+                    <div class="history-actions">
+                        <span class="history-price">$30.000</span>
+                        <button class="btn btn-primary btn-small">Agendar Similar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Perfil -->
+        <section class="dashboard-section" id="profile-section">
+            <div class="section-header">
+                <h2>Mi Perfil</h2>
+                <p>Actualiza tu información personal</p>
+            </div>
+
+            <form class="profile-form" id="profileForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" value="Juan" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido</label>
+                        <input type="text" value="Pérez" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Documento de Identidad</label>
+                    <input type="text" value="12345678" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" value="juan.perez@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" value="+57 300 123 4567" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    Guardar Cambios
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

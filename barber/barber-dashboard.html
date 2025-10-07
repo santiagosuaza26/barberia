@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Barbero - BarberConnect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/barber-dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header del Dashboard -->
+    <header class="dashboard-header">
+        <nav class="dashboard-navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="assets/logo.svg" alt="Cavalheiro Club for Men" class="logo-img">
+                    <span class="logo-text">BarberConnect</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                    <a href="index.html#servicios" class="nav-link">Servicios</a>
+                    <div class="nav-user">
+                        <div class="barber-status">
+                            <span class="status-indicator status-available"></span>
+                            <span class="barber-name">Carlos Rodríguez</span>
+                        </div>
+                        <div class="user-menu">
+                            <a href="#" class="user-menu-item" id="barberProfileBtn">
+                                <i class="fas fa-user"></i>
+                                Mi Perfil
+                            </a>
+                            <a href="#" class="user-menu-item" id="barberSettingsBtn">
+                                <i class="fas fa-cog"></i>
+                                Configuración
+                            </a>
+                            <a href="#" class="user-menu-item" id="barberLogoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Cerrar Sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar del Dashboard -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+            <div class="barber-info-header">
+                <img src="assets/barber-1.svg" alt="Carlos Rodríguez" class="sidebar-barber-avatar">
+                <div class="sidebar-barber-details">
+                    <h3>Carlos Rodríguez</h3>
+                    <p>Barbero Senior</p>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active" id="nav-today-agenda">
+                <i class="fas fa-calendar-day"></i>
+                <span>Agenda del Día</span>
+            </a>
+            <a href="#" class="sidebar-link" id="nav-services">
+                <i class="fas fa-cut"></i>
+                <span>Servicios</span>
+            </a>
+            <a href="#" class="sidebar-link" id="nav-inventory">
+                <i class="fas fa-boxes"></i>
+                <span>Inventario</span>
+            </a>
+            <a href="#" class="sidebar-link" id="nav-availability">
+                <i class="fas fa-clock"></i>
+                <span>Disponibilidad</span>
+            </a>
+            <a href="#" class="sidebar-link" id="nav-profile">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Contenido Principal del Dashboard -->
+    <main class="dashboard-main">
+        <!-- Sección Agenda del Día -->
+        <section class="dashboard-section active" id="today-agenda-section">
+            <div class="section-header">
+                <h2>Agenda del Día</h2>
+                <p>Gestiona tus citas programadas para hoy</p>
+                <div class="date-selector">
+                    <input type="date" id="agenda-date" value="">
+                    <span class="current-date-info"></span>
+                </div>
+            </div>
+
+            <div class="agenda-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-appointments">8</h3>
+                        <p>Citas del día</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completed-services">3</h3>
+                        <p>Servicios completados</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pending-services">5</h3>
+                        <p>Pendientes</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="appointment-timeline">
+                <div class="timeline-header">
+                    <h3>Citas Programadas</h3>
+                    <div class="timeline-filters">
+                        <button class="filter-btn active" data-filter="all">Todas</button>
+                        <button class="filter-btn" data-filter="pending">Pendientes</button>
+                        <button class="filter-btn" data-filter="in-progress">En Proceso</button>
+                        <button class="filter-btn" data-filter="completed">Completadas</button>
+                    </div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="appointment-item" data-status="pending" data-time="09:00">
+                        <div class="appointment-time">
+                            <span class="time">09:00</span>
+                            <span class="duration">45 min</span>
+                        </div>
+                        <div class="appointment-card">
+                            <div class="appointment-header">
+                                <h4>Corte de Cabello</h4>
+                                <span class="appointment-status status-pending">Pendiente</span>
+                            </div>
+                            <div class="appointment-details">
+                                <div class="client-info">
+                                    <i class="fas fa-user"></i>
+                                    <span>Juan Pérez</span>
+                                </div>
+                                <div class="service-notes">
+                                    <i class="fas fa-sticky-note"></i>
+                                    <span>Sin notas adicionales</span>
+                                </div>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="btn btn-secondary btn-small start-service">
+                                    <i class="fas fa-play"></i>
+                                    Iniciar
+                                </button>
+                                <button class="btn btn-danger btn-small cancel-appointment">
+                                    <i class="fas fa-times"></i>
+                                    Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="appointment-item" data-status="in-progress" data-time="10:30">
+                        <div class="appointment-time">
+                            <span class="time">10:30</span>
+                            <span class="duration">30 min</span>
+                        </div>
+                        <div class="appointment-card">
+                            <div class="appointment-header">
+                                <h4>Arreglo de Barba</h4>
+                                <span class="appointment-status status-in-progress">En Proceso</span>
+                            </div>
+                            <div class="appointment-details">
+                                <div class="client-info">
+                                    <i class="fas fa-user"></i>
+                                    <span>María González</span>
+                                </div>
+                                <div class="service-notes">
+                                    <i class="fas fa-sticky-note"></i>
+                                    <span>Cliente recurrente</span>
+                                </div>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="btn btn-primary btn-small complete-service">
+                                    <i class="fas fa-check"></i>
+                                    Completar
+                                </button>
+                                <button class="btn btn-warning btn-small pause-service">
+                                    <i class="fas fa-pause"></i>
+                                    Pausar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="appointment-item" data-status="completed" data-time="14:00">
+                        <div class="appointment-time">
+                            <span class="time">14:00</span>
+                            <span class="duration">60 min</span>
+                        </div>
+                        <div class="appointment-card">
+                            <div class="appointment-header">
+                                <h4>Tratamiento Facial</h4>
+                                <span class="appointment-status status-completed">Completado</span>
+                            </div>
+                            <div class="appointment-details">
+                                <div class="client-info">
+                                    <i class="fas fa-user"></i>
+                                    <span>Carlos Martínez</span>
+                                </div>
+                                <div class="service-notes">
+                                    <i class="fas fa-sticky-note"></i>
+                                    <span>Servicio premium</span>
+                                </div>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="btn btn-success btn-small view-details">
+                                    <i class="fas fa-eye"></i>
+                                    Ver Detalles
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Gestión de Servicios -->
+        <section class="dashboard-section" id="services-section">
+            <div class="section-header">
+                <h2>Gestión de Servicios</h2>
+                <p>Registra y gestiona los servicios realizados</p>
+            </div>
+
+            <div class="service-management">
+                <div class="current-service-card">
+                    <h3>Servicio Actual</h3>
+                    <div class="service-info">
+                        <div class="client-details">
+                            <img src="assets/client-avatar.svg" alt="Cliente" class="client-avatar">
+                            <div class="client-text">
+                                <h4 id="current-client">Selecciona un cliente</h4>
+                                <p id="current-service">Servicio pendiente</p>
+                            </div>
+                        </div>
+                        <div class="service-timer">
+                            <div class="timer-display">
+                                <span class="timer" id="service-timer">00:00</span>
+                            </div>
+                            <div class="timer-controls">
+                                <button class="btn btn-success" id="start-timer">
+                                    <i class="fas fa-play"></i>
+                                    Iniciar
+                                </button>
+                                <button class="btn btn-warning" id="pause-timer">
+                                    <i class="fas fa-pause"></i>
+                                    Pausar
+                                </button>
+                                <button class="btn btn-danger" id="stop-timer">
+                                    <i class="fas fa-stop"></i>
+                                    Detener
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-registration">
+                    <h3>Registrar Servicio</h3>
+                    <form class="service-form" id="serviceForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cliente</label>
+                                <select id="service-client" required>
+                                    <option value="">Seleccionar cliente</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Servicio</label>
+                                <select id="service-type" required>
+                                    <option value="">Seleccionar servicio</option>
+                                    <option value="corte">Corte de Cabello</option>
+                                    <option value="barba">Arreglo de Barba</option>
+                                    <option value="facial">Tratamiento Facial</option>
+                                    <option value="combo">Combo Completo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Observaciones</label>
+                            <textarea id="service-notes" rows="3" placeholder="Notas adicionales del servicio..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Productos Utilizados</label>
+                            <div class="products-used">
+                                <div class="product-item">
+                                    <input type="checkbox" id="product-shampoo" value="shampoo">
+                                    <label for="product-shampoo">Shampoo Premium</label>
+                                </div>
+                                <div class="product-item">
+                                    <input type="checkbox" id="product-cream" value="cream">
+                                    <label for="product-cream">Crema para peinar</label>
+                                </div>
+                                <div class="product-item">
+                                    <input type="checkbox" id="product-oil" value="oil">
+                                    <label for="product-oil">Aceite para barba</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Registrar Servicio
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Inventario -->
+        <section class="dashboard-section" id="inventory-section">
+            <div class="section-header">
+                <h2>Inventario de Productos</h2>
+                <p>Gestiona los productos utilizados en tus servicios</p>
+            </div>
+
+            <div class="inventory-controls">
+                <button class="btn btn-primary" id="add-product-btn">
+                    <i class="fas fa-plus"></i>
+                    Agregar Producto
+                </button>
+                <div class="inventory-search">
+                    <input type="text" placeholder="Buscar producto..." id="inventory-search">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="inventory-grid">
+                <div class="inventory-item">
+                    <div class="product-image">
+                        <i class="fas fa-bottle-water"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Shampoo Premium</h4>
+                        <p class="product-category">Cuidado del cabello</p>
+                        <div class="product-stock">
+                            <span class="stock-level high">Alto</span>
+                            <span class="stock-quantity">25 unidades</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-secondary btn-small use-product">
+                            <i class="fas fa-minus"></i>
+                            Usar
+                        </button>
+                        <button class="btn btn-primary btn-small restock-product">
+                            <i class="fas fa-plus"></i>
+                            Reponer
+                        </button>
+                    </div>
+                </div>
+
+                <div class="inventory-item low-stock">
+                    <div class="product-image">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Aceite para Barba</h4>
+                        <p class="product-category">Cuidado de barba</p>
+                        <div class="product-stock">
+                            <span class="stock-level low">Bajo</span>
+                            <span class="stock-quantity">3 unidades</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-warning btn-small use-product">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Usar (Stock Bajo)
+                        </button>
+                        <button class="btn btn-primary btn-small restock-product">
+                            <i class="fas fa-plus"></i>
+                            Reponer Urgente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Disponibilidad -->
+        <section class="dashboard-section" id="availability-section">
+            <div class="section-header">
+                <h2>Mi Disponibilidad</h2>
+                <p>Configura tus horarios de trabajo</p>
+            </div>
+
+            <div class="availability-settings">
+                <div class="availability-overview">
+                    <h3>Horario Actual</h3>
+                    <div class="current-schedule">
+                        <div class="schedule-day">
+                            <span class="day-name">Lunes - Viernes</span>
+                            <span class="day-hours">9:00 AM - 7:00 PM</span>
+                        </div>
+                        <div class="schedule-day">
+                            <span class="day-name">Sábados</span>
+                            <span class="day-hours">8:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="schedule-day">
+                            <span class="day-name">Domingos</span>
+                            <span class="day-hours">Descanso</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="availability-form">
+                    <h3>Modificar Disponibilidad</h3>
+                    <form id="availabilityForm">
+                        <div class="form-group">
+                            <label>Día de la Semana</label>
+                            <select id="availability-day">
+                                <option value="monday">Lunes</option>
+                                <option value="tuesday">Martes</option>
+                                <option value="wednesday">Miércoles</option>
+                                <option value="thursday">Jueves</option>
+                                <option value="friday">Viernes</option>
+                                <option value="saturday">Sábado</option>
+                                <option value="sunday">Domingo</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Hora de Inicio</label>
+                                <input type="time" id="start-time" value="09:00">
+                            </div>
+                            <div class="form-group">
+                                <label>Hora de Fin</label>
+                                <input type="time" id="end-time" value="19:00">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="day-off" value="off">
+                                <label for="day-off">Día de descanso</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar Cambios
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Perfil del Barbero -->
+        <section class="dashboard-section" id="barber-profile-section">
+            <div class="section-header">
+                <h2>Mi Perfil Profesional</h2>
+                <p>Actualiza tu información y configuración personal</p>
+            </div>
+
+            <form class="profile-form" id="barberProfileForm">
+                <div class="profile-avatar-section">
+                    <div class="current-avatar">
+                        <img src="assets/barber-1.svg" alt="Avatar actual" id="current-avatar-img">
+                        <button type="button" class="btn btn-secondary" id="change-avatar">
+                            <i class="fas fa-camera"></i>
+                            Cambiar Foto
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" value="Carlos" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido</label>
+                        <input type="text" value="Rodríguez" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Especialidad</label>
+                    <select id="barber-specialty">
+                        <option value="cortes-modernos">Especialista en cortes modernos</option>
+                        <option value="barba-styling" selected>Experto en barba y styling</option>
+                        <option value="corte-clasico">Maestro del corte clásico</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción Profesional</label>
+                    <textarea rows="4" placeholder="Describe tu experiencia y estilo de trabajo...">Más de 8 años de experiencia en el cuidado masculino. Especialista en técnicas tradicionales y modernas de barbería.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono de Contacto</label>
+                    <input type="tel" value="+57 300 123 4567">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Profesional</label>
+                    <input type="email" value="carlos.rodriguez@cavalheiro.com">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    Guardar Perfil
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Modal para agregar producto al inventario -->
+    <div class="modal" id="add-product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Nuevo Producto</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form class="modal-form" id="addProductForm">
+                <div class="form-group">
+                    <label>Nombre del Producto</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="product-category">
+                        <option value="cabello">Cuidado del cabello</option>
+                        <option value="barba">Cuidado de barba</option>
+                        <option value="facial">Tratamientos faciales</option>
+                        <option value="accesorios">Accesorios</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cantidad Inicial</label>
+                        <input type="number" id="product-quantity" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Mínimo</label>
+                        <input type="number" id="product-min-stock" min="1" value="5" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Agregar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/barber-dashboard.js"></script>
+</body>
+</html>

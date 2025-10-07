@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberConnect - Cavalheiro Club for Men</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Skip Link para accesibilidad -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="assets/logo.svg" alt="Cavalheiro Club for Men" class="logo-img">
+                    <span class="logo-text">BarberConnect</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#servicios" class="nav-link">Servicios</a>
+                    <a href="#sobre-nosotros" class="nav-link">Sobre Nosotros</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                    <a href="login.html" class="nav-link nav-btn">Iniciar Sesión</a>
+                    <a href="register.html" class="nav-link nav-btn nav-btn-primary">Registrarse</a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="main-content" id="main-content">
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Bienvenido a <span class="highlight">BarberConnect</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Tu cita, tu estilo, tu tiempo.
+                    </p>
+                    <p class="hero-description">
+                        En Cavalheiro Club for Men te ofrecemos una experiencia única de barbería.
+                        Agenda tu cita de forma fácil y rápida con nuestros profesionales.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="register.html" class="btn btn-primary" aria-label="Agendar nueva cita">
+                                <i class="fas fa-calendar-plus"></i>
+                                Agendar Cita
+                            </a>
+                            <a href="login.html" class="btn btn-secondary" aria-label="Iniciar sesión en su cuenta">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Iniciar Sesión
+                            </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="assets/barber-hero.svg" alt="Barbería profesional" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios Section -->
+        <section id="servicios" class="services">
+            <div class="container">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3>Corte de Cabello</h3>
+                        <p>Cortes modernos y clásicos realizados por profesionales expertos.</p>
+                        <span class="service-price">Desde $25.000</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-beard"></i>
+                        </div>
+                        <h3>Arreglo de Barba</h3>
+                        <p>Cuidado completo de barba con técnicas tradicionales y modernas.</p>
+                        <span class="service-price">Desde $15.000</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>Tratamientos Faciales</h3>
+                        <p>Limpieza profunda y tratamientos especializados para el cuidado facial.</p>
+                        <span class="service-price">Desde $30.000</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Nosotros Section -->
+        <section id="sobre-nosotros" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">Sobre Cavalheiro Club for Men</h2>
+                        <p class="about-description">
+                            Somos una barbería premium dedicada al cuidado integral del hombre moderno.
+                            Nuestro compromiso es brindar servicios de alta calidad en un ambiente exclusivo y confortable.
+                        </p>
+                        <ul class="about-features">
+                            <li><i class="fas fa-check"></i> Profesionales certificados</li>
+                            <li><i class="fas fa-check"></i> Productos de primera calidad</li>
+                            <li><i class="fas fa-check"></i> Ambiente exclusivo</li>
+                            <li><i class="fas fa-check"></i> Atención personalizada</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <img src="assets/about-barber.svg" alt="Nuestra barbería" class="about-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto Section -->
+        <section id="contacto" class="contact">
+            <div class="container">
+                <h2 class="section-title">Contacto</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Dirección</h4>
+                                <p>Calle Principal 123, Ciudad</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Horario</h4>
+                                <p>Lun - Vie: 9:00 AM - 8:00 PM<br>Sáb: 8:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Teléfono</h4>
+                                <p>+57 300 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@cavalheiro.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form class="form">
+                            <div class="form-group">
+                                <input type="text" placeholder="Nombre completo" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Correo electrónico" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" placeholder="Teléfono" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Mensaje" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                                Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.png" alt="Cavalheiro Club for Men" class="footer-logo-img">
+                        <span class="footer-logo-text">BarberConnect</span>
+                    </div>
+                    <p class="footer-description">
+                        Tu barbería de confianza para el cuidado personal masculino.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <ul class="footer-links">
+                        <li><a href="#servicios">Corte de Cabello</a></li>
+                        <li><a href="#servicios">Arreglo de Barba</a></li>
+                        <li><a href="#servicios">Tratamientos Faciales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Principal 123</li>
+                        <li><i class="fas fa-phone"></i> +57 300 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@cavalheiro.com</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BarberConnect – Cavalheiro Club for Men. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

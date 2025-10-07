@@ -1,0 +1,87 @@
+<svg width="600" height="500" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo con gradiente -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5E6D3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#DEB887;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="chair-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="600" height="500" fill="url(#bg-gradient)"/>
+
+  <!-- Silla de barbería -->
+  <g transform="translate(150, 150)">
+    <!-- Respaldo de la silla -->
+    <rect x="100" y="50" width="80" height="120" rx="10" fill="url(#chair-gradient)" stroke="#654321" stroke-width="2"/>
+    <!-- Asiento -->
+    <rect x="80" y="160" width="120" height="20" rx="10" fill="url(#chair-gradient)" stroke="#654321" stroke-width="2"/>
+    <!-- Reposabrazos -->
+    <rect x="60" y="140" width="160" height="15" rx="7" fill="url(#chair-gradient)" stroke="#654321" stroke-width="2"/>
+    <!-- Base de la silla -->
+    <rect x="110" y="180" width="60" height="40" rx="5" fill="#654321" stroke="#5D3A1A" stroke-width="2"/>
+    <!-- Poste hidráulico -->
+    <rect x="130" y="220" width="20" height="80" rx="10" fill="#5D3A1A"/>
+    <!-- Base circular -->
+    <circle cx="140" cy="310" r="50" fill="#5D3A1A" stroke="#4A2C17" stroke-width="3"/>
+  </g>
+
+  <!-- Espejo -->
+  <g transform="translate(400, 80)">
+    <rect x="0" y="0" width="120" height="180" rx="10" fill="#2C3E50" stroke="#34495E" stroke-width="3"/>
+    <!-- Marco del espejo -->
+    <rect x="-10" y="-10" width="140" height="200" rx="15" fill="none" stroke="#8B4513" stroke-width="8"/>
+    <!-- Reflejo sutil -->
+    <rect x="5" y="5" width="110" height="170" rx="5" fill="rgba(255,255,255,0.1)" stroke="none"/>
+  </g>
+
+  <!-- Herramientas de barbería -->
+  <g transform="translate(450, 280)">
+    <!-- Tijeras -->
+    <g transform="rotate(15)">
+      <path d="M0 0 L5 10 L0 20 L-5 10 Z" fill="#C0C0C0" stroke="#808080" stroke-width="1"/>
+      <path d="M0 20 L0 40" stroke="#808080" stroke-width="2"/>
+    </g>
+    <!-- Peine -->
+    <g transform="translate(20, 0)">
+      <rect x="0" y="0" width="30" height="8" rx="4" fill="#2C3E50"/>
+      <g fill="#2C3E50">
+        <rect x="5" y="-3" width="2" height="6"/>
+        <rect x="10" y="-4" width="2" height="8"/>
+        <rect x="15" y="-3" width="2" height="6"/>
+        <rect x="20" y="-4" width="2" height="8"/>
+        <rect x="25" y="-3" width="2" height="6"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Toalla -->
+  <g transform="translate(120, 300)">
+    <rect x="0" y="0" width="60" height="40" rx="5" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+    <circle cx="15" cy="15" r="3" fill="#8B4513" opacity="0.3"/>
+    <circle cx="30" cy="20" r="2" fill="#8B4513" opacity="0.3"/>
+    <circle cx="45" cy="12" r="2.5" fill="#8B4513" opacity="0.3"/>
+  </g>
+
+  <!-- Botellas de productos -->
+  <g transform="translate(50, 320)">
+    <rect x="0" y="0" width="15" height="40" rx="2" fill="#4169E1" stroke="#1E40FF" stroke-width="1"/>
+    <circle cx="7.5" cy="10" r="4" fill="rgba(255,255,255,0.3)"/>
+    <rect x="20" y="0" width="15" height="40" rx="2" fill="#32CD32" stroke="#228B22" stroke-width="1"/>
+    <circle cx="27.5" cy="10" r="4" fill="rgba(255,255,255,0.3)"/>
+  </g>
+
+  <!-- Detalles decorativos -->
+  <g opacity="0.3">
+    <!-- Líneas geométricas -->
+    <path d="M0 100 L600 120" stroke="#8B4513" stroke-width="2" fill="none"/>
+    <path d="M0 400 L600 380" stroke="#8B4513" stroke-width="2" fill="none"/>
+    <!-- Círculos decorativos -->
+    <circle cx="550" cy="50" r="20" fill="none" stroke="#8B4513" stroke-width="2"/>
+    <circle cx="50" cy="450" r="15" fill="none" stroke="#8B4513" stroke-width="2"/>
+  </g>
+</svg>

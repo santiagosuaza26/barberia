@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavalheiro Club for Men - Barbería Premium</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/public.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="assets/logo.svg" alt="Cavalheiro Club for Men" class="logo-img">
+                    <span class="logo-text">Cavalheiro Club</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#servicios" class="nav-link">Servicios</a>
+                    <a href="#galeria" class="nav-link">Galería</a>
+                    <a href="#equipo" class="nav-link">Nuestro Equipo</a>
+                    <a href="#opiniones" class="nav-link">Opiniones</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                    <a href="register.html" class="nav-link nav-btn">Agendar Cita</a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="main-content">
+        <section class="hero-public">
+            <div class="hero-public-container">
+                <div class="hero-public-content">
+                    <h1 class="hero-public-title">
+                        Bienvenido a <span class="highlight">Cavalheiro Club for Men</span>
+                    </h1>
+                    <p class="hero-public-subtitle">
+                        La barbería premium donde el estilo se encuentra con la tradición
+                    </p>
+                    <p class="hero-public-description">
+                        En Cavalheiro Club for Men ofrecemos una experiencia única de cuidado masculino.
+                        Nuestros barberos expertos combinan técnicas tradicionales con las últimas tendencias
+                        para brindarte el mejor servicio en un ambiente exclusivo y confortable.
+                    </p>
+                    <div class="hero-public-buttons">
+                        <a href="register.html" class="btn btn-primary btn-large">
+                            <i class="fas fa-calendar-plus"></i>
+                            Agendar Cita Ahora
+                        </a>
+                        <a href="#servicios" class="btn btn-secondary btn-large">
+                            <i class="fas fa-eye"></i>
+                            Ver Servicios
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-public-image">
+                    <img src="assets/barber-hero.svg" alt="Cavalheiro Club for Men" class="hero-public-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios Section -->
+        <section id="servicios" class="services-public">
+            <div class="container">
+                <div class="section-header-center">
+                    <h2 class="section-title">Nuestros Servicios Premium</h2>
+                    <p class="section-subtitle">Calidad excepcional en cada corte, barba y tratamiento</p>
+                </div>
+
+                <div class="services-public-grid">
+                    <div class="service-public-card featured">
+                        <div class="service-public-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Corte Premium</h3>
+                        <p class="service-description">
+                            Corte de cabello profesional con consulta personalizada de estilo,
+                            lavado premium y acabado con productos de alta calidad.
+                        </p>
+                        <div class="service-features">
+                            <span class="feature"><i class="fas fa-check"></i> Consulta de estilo</span>
+                            <span class="feature"><i class="fas fa-check"></i> Lavado premium</span>
+                            <span class="feature"><i class="fas fa-check"></i> Productos importados</span>
+                        </div>
+                        <div class="service-price">
+                            <span class="price">$35.000</span>
+                            <span class="duration">45 min</span>
+                        </div>
+                        <a href="register.html" class="btn btn-primary service-btn">
+                            Agendar Corte Premium
+                        </a>
+                    </div>
+
+                    <div class="service-public-card">
+                        <div class="service-public-icon">
+                            <i class="fas fa-beard"></i>
+                        </div>
+                        <h3>Barba Completa</h3>
+                        <p class="service-description">
+                            Tratamiento completo de barba incluyendo lavado, corte, perfilado
+                            y aplicación de productos especializados.
+                        </p>
+                        <div class="service-features">
+                            <span class="feature"><i class="fas fa-check"></i> Lavado con productos especiales</span>
+                            <span class="feature"><i class="fas fa-check"></i> Corte y perfilado</span>
+                            <span class="feature"><i class="fas fa-check"></i> Hidratación profesional</span>
+                        </div>
+                        <div class="service-price">
+                            <span class="price">$20.000</span>
+                            <span class="duration">30 min</span>
+                        </div>
+                        <a href="register.html" class="btn btn-primary service-btn">
+                            Agendar Barba
+                        </a>
+                    </div>
+
+                    <div class="service-public-card">
+                        <div class="service-public-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>Tratamiento Facial</h3>
+                        <p class="service-description">
+                            Limpieza profunda facial, exfoliación, máscara hidratante
+                            y masaje relajante para una piel renovada.
+                        </p>
+                        <div class="service-features">
+                            <span class="feature"><i class="fas fa-check"></i> Limpieza profunda</span>
+                            <span class="feature"><i class="fas fa-check"></i> Exfoliación profesional</span>
+                            <span class="feature"><i class="fas fa-check"></i> Hidratación intensiva</span>
+                        </div>
+                        <div class="service-price">
+                            <span class="price">$40.000</span>
+                            <span class="duration">60 min</span>
+                        </div>
+                        <a href="register.html" class="btn btn-primary service-btn">
+                            Agendar Facial
+                        </a>
+                    </div>
+
+                    <div class="service-public-card popular">
+                        <div class="popular-badge">
+                            <i class="fas fa-star"></i>
+                            Más Popular
+                        </div>
+                        <div class="service-public-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Combo Ejecutivo</h3>
+                        <p class="service-description">
+                            Paquete completo incluyendo corte premium, barba completa,
+                            tratamiento facial y sesión de relajación.
+                        </p>
+                        <div class="service-features">
+                            <span class="feature"><i class="fas fa-check"></i> Corte premium completo</span>
+                            <span class="feature"><i class="fas fa-check"></i> Barba y facial incluidos</span>
+                            <span class="feature"><i class="fas fa-check"></i> Bebida de cortesía</span>
+                        </div>
+                        <div class="service-price">
+                            <span class="price original">$115.000</span>
+                            <span class="price discounted">$85.000</span>
+                            <span class="duration">90 min</span>
+                        </div>
+                        <a href="register.html" class="btn btn-primary service-btn">
+                            Agendar Combo Ejecutivo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería Section -->
+        <section id="galeria" class="gallery-public">
+            <div class="container">
+                <div class="section-header-center">
+                    <h2 class="section-title">Nuestro Trabajo</h2>
+                    <p class="section-subtitle">Resultados excepcionales que hablan por sí mismos</p>
+                </div>
+
+                <div class="gallery-public-grid">
+                    <div class="gallery-item large">
+                        <img src="assets/barber-hero.svg" alt="Trabajo destacado 1" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h4>Corte Clásico Premium</h4>
+                                <p>Estilo ejecutivo con acabado perfecto</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="assets/barber-1.svg" alt="Trabajo destacado 2" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h4>Barba Estilizada</h4>
+                                <p>Técnica tradicional con toque moderno</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="assets/barber-2.svg" alt="Trabajo destacado 3" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h4>Corte Moderno</h4>
+                                <p>Tendencias actuales con precisión</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="assets/barber-3.svg" alt="Trabajo destacado 4" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h4>Combo Completo</h4>
+                                <p>Transformación total del look</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item large">
+                        <img src="assets/about-barber.svg" alt="Trabajo destacado 5" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h4>Estilo Premium</h4>
+                                <p>Elegancia y sofisticación en cada detalle</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-actions">
+                    <button class="btn btn-secondary" id="load-more-gallery">
+                        <i class="fas fa-images"></i>
+                        Ver Más Trabajos
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nuestro Equipo Section -->
+        <section id="equipo" class="team-public">
+            <div class="container">
+                <div class="section-header-center">
+                    <h2 class="section-title">Nuestro Equipo de Expertos</h2>
+                    <p class="section-subtitle">Profesionales certificados con años de experiencia</p>
+                </div>
+
+                <div class="team-public-grid">
+                    <div class="team-member featured">
+                        <div class="member-avatar">
+                            <img src="assets/barber-1.svg" alt="Carlos Rodríguez" class="member-img">
+                            <div class="member-status online"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Carlos Rodríguez</h3>
+                            <p class="member-role">Barbero Senior & Estilista</p>
+                            <p class="member-description">
+                                Especialista en cortes modernos con más de 8 años de experiencia.
+                                Certificado en técnicas avanzadas de barbería y cuidado masculino.
+                            </p>
+                            <div class="member-specialties">
+                                <span class="specialty">Cortes Modernos</span>
+                                <span class="specialty">Barba Premium</span>
+                                <span class="specialty">Asesoría de Imagen</span>
+                            </div>
+                            <div class="member-stats">
+                                <div class="stat">
+                                    <span class="stat-number">500+</span>
+                                    <span class="stat-label">Clientes</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">8</span>
+                                    <span class="stat-label">Años Exp.</span>
+                                </div>
+                                <div class="member-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>(45 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="assets/barber-2.svg" alt="Miguel Santos" class="member-img">
+                            <div class="member-status online"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Miguel Santos</h3>
+                            <p class="member-role">Especialista en Barba</p>
+                            <p class="member-description">
+                                Experto en el cuidado y estilizado de barba. Maestro en técnicas
+                                tradicionales con un toque contemporáneo.
+                            </p>
+                            <div class="member-specialties">
+                                <span class="specialty">Barba Clásica</span>
+                                <span class="specialty">Tratamientos</span>
+                            </div>
+                            <div class="member-stats">
+                                <div class="stat">
+                                    <span class="stat-number">380+</span>
+                                    <span class="stat-label">Clientes</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">6</span>
+                                    <span class="stat-label">Años Exp.</span>
+                                </div>
+                                <div class="member-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>(38 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="assets/barber-3.svg" alt="Andrés López" class="member-img">
+                            <div class="member-status online"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Andrés López</h3>
+                            <p class="member-role">Maestro Barbero</p>
+                            <p class="member-description">
+                                Maestro del corte clásico con más de 12 años de experiencia.
+                                Especialista en estilos tradicionales y ejecutivos.
+                            </p>
+                            <div class="member-specialties">
+                                <span class="specialty">Cortes Clásicos</span>
+                                <span class="specialty">Estilo Ejecutivo</span>
+                            </div>
+                            <div class="member-stats">
+                                <div class="stat">
+                                    <span class="stat-number">720+</span>
+                                    <span class="stat-label">Clientes</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">Años Exp.</span>
+                                </div>
+                                <div class="member-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>(52 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Opiniones Section -->
+        <section id="opiniones" class="testimonials-public">
+            <div class="container">
+                <div class="section-header-center">
+                    <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+                    <p class="section-subtitle">Testimonios reales de clientes satisfechos</p>
+                </div>
+
+                <div class="testimonials-public-grid">
+                    <div class="testimonial-card featured">
+                        <div class="testimonial-header">
+                            <img src="assets/client-avatar.svg" alt="Cliente destacado" class="testimonial-avatar">
+                            <div class="testimonial-client">
+                                <h4>María González</h4>
+                                <p class="client-location">Cliente VIP</p>
+                            </div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Increíble experiencia en Cavalheiro Club. Carlos es un verdadero artista con las tijeras.
+                               El ambiente es sofisticado y el servicio es impecable. ¡Definitivamente mi barbería de confianza!"</p>
+                        </div>
+                        <div class="testimonial-date">
+                            <i class="fas fa-calendar"></i>
+                            <span>Hace 2 semanas</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="assets/client-avatar.svg" alt="Cliente" class="testimonial-avatar">
+                            <div class="testimonial-client">
+                                <h4>José Martínez</h4>
+                                <p class="client-location">Cliente Regular</p>
+                            </div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"El combo ejecutivo es espectacular. Sales como nuevo. Los productos que usan son de primera calidad
+                               y el trato es muy profesional. ¡Super recomendado!"</p>
+                        </div>
+                        <div class="testimonial-date">
+                            <i class="fas fa-calendar"></i>
+                            <span>Hace 1 semana</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="assets/client-avatar.svg" alt="Cliente" class="testimonial-avatar">
+                            <div class="testimonial-client">
+                                <h4>Alejandro Ruiz</h4>
+                                <p class="client-location">Cliente Nuevo</p>
+                            </div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Primera vez aquí y quedé impresionado. Andrés hizo un trabajo excelente con mi corte clásico.
+                               El lugar es elegante y los precios son justos para la calidad."</p>
+                        </div>
+                        <div class="testimonial-date">
+                            <i class="fas fa-calendar"></i>
+                            <span>Hace 3 días</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="assets/client-avatar.svg" alt="Cliente" class="testimonial-avatar">
+                            <div class="testimonial-client">
+                                <h4>Fernando López</h4>
+                                <p class="client-location">Cliente Recurrente</p>
+                            </div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Miguel es un experto en barba. Siempre sabe exactamente qué hacer.
+                               El tratamiento facial también es excelente. Vale cada peso."</p>
+                        </div>
+                        <div class="testimonial-date">
+                            <i class="fas fa-calendar"></i>
+                            <span>Hace 5 días</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonials-stats">
+                    <div class="overall-rating">
+                        <div class="rating-number">4.9</div>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="rating-text">Calificación Promedio</div>
+                        <div class="rating-count">Basado en 247 reseñas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ubicación Section -->
+        <section id="ubicacion" class="location-public">
+            <div class="container">
+                <div class="location-content">
+                    <div class="location-info">
+                        <h2>Visítanos</h2>
+                        <p class="location-description">
+                            Te esperamos en nuestro exclusivo local para brindarte la mejor experiencia
+                            de cuidado masculino en un ambiente sofisticado y confortable.
+                        </p>
+
+                        <div class="location-details">
+                            <div class="location-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Dirección</h4>
+                                    <p>Calle Principal 123<br>Sector Centro, Ciudad</p>
+                                </div>
+                            </div>
+
+                            <div class="location-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4>Horario de Atención</h4>
+                                    <p>Lunes - Viernes: 9:00 AM - 8:00 PM<br>
+                                       Sábados: 8:00 AM - 6:00 PM<br>
+                                       Domingos: Cerrado</p>
+                                </div>
+                            </div>
+
+                            <div class="location-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h4>Contacto</h4>
+                                    <p>Teléfono: +57 300 123 4567<br>
+                                       Email: info@cavalheiro.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="location-features">
+                            <div class="feature-item">
+                                <i class="fas fa-wifi"></i>
+                                <span>WiFi Gratuito</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-coffee"></i>
+                                <span>Bebidas Premium</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-tv"></i>
+                                <span>TV y Entretenimiento</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-parking"></i>
+                                <span>Estacionamiento</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="location-map">
+                        <div class="map-container">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <h4>Mapa de Ubicación</h4>
+                                <p>Calle Principal 123, Centro</p>
+                                <button class="btn btn-primary" onclick="openGoogleMaps()">
+                                    <i class="fas fa-directions"></i>
+                                    Cómo Llegar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-public">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>¿Listo para tu transformación?</h2>
+                    <p>Agenda tu cita ahora y experimenta el servicio premium de Cavalheiro Club for Men</p>
+                    <div class="cta-buttons">
+                        <a href="register.html" class="btn btn-primary btn-cta">
+                            <i class="fas fa-calendar-plus"></i>
+                            Agendar Cita Online
+                        </a>
+                        <a href="tel:+573001234567" class="btn btn-secondary btn-cta">
+                            <i class="fas fa-phone"></i>
+                            Llamar Ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.svg" alt="Cavalheiro Club for Men" class="footer-logo-img">
+                        <span class="footer-logo-text">Cavalheiro Club</span>
+                    </div>
+                    <p class="footer-description">
+                        La barbería premium donde el estilo se encuentra con la tradición.
+                        Ofrecemos servicios excepcionales de cuidado masculino en un ambiente exclusivo.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <ul class="footer-links">
+                        <li><a href="#servicios">Corte Premium</a></li>
+                        <li><a href="#servicios">Barba Completa</a></li>
+                        <li><a href="#servicios">Tratamiento Facial</a></li>
+                        <li><a href="#servicios">Combo Ejecutivo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul class="footer-links">
+                        <li><a href="#equipo">Nuestro Equipo</a></li>
+                        <li><a href="#galeria">Galería de Trabajos</a></li>
+                        <li><a href="#opiniones">Testimonios</a></li>
+                        <li><a href="#ubicacion">Ubicación</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Principal 123</li>
+                        <li><i class="fas fa-phone"></i> +57 300 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@cavalheiro.com</li>
+                        <li><i class="fas fa-clock"></i> Lun-Vie: 9AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cavalheiro Club for Men. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/public.js"></script>
+</body>
+</html>
