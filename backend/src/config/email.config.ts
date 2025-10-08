@@ -4,14 +4,14 @@
  */
 
 import nodemailer from 'nodemailer';
-import { emailConfig as config } from '@/types/global.types';
+import { emailConfig as config } from '../types/global.types';
 
 class EmailConfig {
   private static instance: EmailConfig;
   private transporter: nodemailer.Transporter;
 
   private constructor() {
-    this.transporter = nodemailer.createTransporter({
+    this.transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'smtp.gmail.com',
       port: parseInt(process.env.SMTP_PORT || '587', 10),
       secure: process.env.SMTP_SECURE === 'true',

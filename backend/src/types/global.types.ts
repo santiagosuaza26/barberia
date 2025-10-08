@@ -3,6 +3,8 @@
  * Common types used throughout the application
  */
 
+import { UserRole } from '@/models/enums/user-role.enum';
+
 // API Response Types
 export interface ApiResponse<T = any> {
   success: boolean;

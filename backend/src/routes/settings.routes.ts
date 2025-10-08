@@ -140,7 +140,7 @@ router.get('/', settingsController.getSettings);
  *             schema:
  *               $ref: '#/components/schemas/ApiResponse'
  */
-router.put('/', settingsController.updateSettings);
+router.put('/', settingsController.updateAllSettings);
 
 /**
  * @swagger

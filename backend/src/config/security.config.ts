@@ -3,18 +3,18 @@
  * Centralized security settings for the application
  */
 
-import rateLimit from 'express-rate-limit';
+import rateLimit, { Options as RateLimitOptions } from 'express-rate-limit';
 import cors from 'cors';
 import { CorsOptions } from 'cors';
 
 export const securityConfig = {
   // JWT Configuration
   jwt: {
-    secret: process.env.JWT_SECRET || 'fallback-secret-change-in-production',
-    expiresIn: process.env.JWT_EXPIRES_IN || '24h',
-    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
-    issuer: process.env.JWT_ISSUER || 'barberconnect-api',
-    audience: process.env.JWT_AUDIENCE || 'barberconnect-clients',
+    secret: process.env.JWT_SECRET ?? 'fallback-secret-change-in-production',
+    expiresIn: process.env.JWT_EXPIRES_IN ?? '24h',
+    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN ?? '7d',
+    issuer: process.env.JWT_ISSUER ?? 'barberconnect-api',
+    audience: process.env.JWT_AUDIENCE ?? 'barberconnect-clients',
   },
 
   // Password Configuration
@@ -41,7 +41,7 @@ export const securityConfig = {
       // Skip rate limiting for health checks
       return req.path === '/health';
     },
-  } as rateLimit.Options,
+  },
 
   // CORS Configuration
   cors: {

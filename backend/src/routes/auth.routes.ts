@@ -5,6 +5,8 @@
 
 import { Router } from 'express';
 import { AuthController } from '@/controllers/auth.controller';
+import { ValidationMiddleware } from '@/middleware/validation.middleware';
+import { authSchemas } from '@/models/dto/joi-schemas';
 
 const router = Router();
 const authController = new AuthController();
@@ -83,7 +85,7 @@ router.post('/login', authController.login);
  *             schema:
  *               $ref: '#/components/schemas/ApiResponse'
  */
-router.post('/register', authController.register);
+router.post('/register', ValidationMiddleware.validateBody(authSchemas.register), authController.register);
 
 /**
  * @swagger
@@ -128,7 +130,7 @@ router.post('/logout', authController.logout);
  *             schema:
  *               $ref: '#/components/schemas/ApiResponse'
  */
-router.post('/refresh-token', authController.refreshToken);
+router.post('/refresh-token', ValidationMiddleware.validateBody(authSchemas.refreshToken), authController.refreshToken);
 
 /**
  * @swagger
@@ -156,7 +158,7 @@ router.post('/refresh-token', authController.refreshToken);
  *             schema:
  *               $ref: '#/components/schemas/ApiResponse'
  */
-router.post('/forgot-password', authController.forgotPassword);
+router.post('/forgot-password', ValidationMiddleware.validateBody(authSchemas.forgotPassword), authController.forgotPassword);
 
 /**
  * @swagger
@@ -187,7 +189,7 @@ router.post('/forgot-password', authController.forgotPassword);
  *             schema:
  *               $ref: '#/components/schemas/ApiResponse'
  */
-router.post('/reset-password', authController.resetPassword);
+router.post('/reset-password', ValidationMiddleware.validateBody(authSchemas.resetPassword), authController.resetPassword);
 
 /**
  * @swagger

@@ -1,185 +1,294 @@
-# BarberConnect - Sistema de Gestión de Barbería
+# BarberConnect - Frontend
 
-## Descripción General
+Este es el frontend de BarberConnect, una aplicación web vanilla HTML/CSS/JavaScript para la gestión de citas de barbería.
 
-BarberConnect es una aplicación web completa para la gestión de citas y servicios de barbería desarrollada para **Cavalheiro Club for Men**. El sistema permite a los clientes agendar citas, gestionar sus servicios y mantener un historial completo, mientras que los barberos pueden gestionar su agenda y el administrador tiene control total sobre el negocio.
+## 🚀 Inicio Rápido
 
-## 🚀 Características Principales
+### 1. Configuración del Backend
 
-### Para Clientes
-- ✅ **Agendar citas** con selección de servicio, barbero y horario
-- ✅ **Gestión de citas** - Ver próximas y pasadas citas
-- ✅ **Historial completo** de servicios recibidos
-- ✅ **Perfil personal** editable
-- ✅ **Interfaz responsiva** para móviles y desktop
+Asegúrate de que el backend esté funcionando correctamente:
 
-### Para Barberos
-- 🔄 **Agenda diaria** con citas asignadas
-- 🔄 **Gestión de servicios** y estado de citas
-- 🔄 **Control de inventario** de productos utilizados
-- 🔄 **Perfil profesional** personalizable
+```bash
+cd backend
+cp .env.example .env
+# Editar .env con tus configuraciones
+docker-compose up -d
+```
 
-### Para Administradores
-- 🔄 **Dashboard general** con estadísticas
-- 🔄 **Gestión de usuarios** completo
-- 🔄 **Control total de citas** y reprogramaciones
-- 🔄 **Sistema de inventario** avanzado
-- 🔄 **Reportes y facturación**
+### 2. Configuración del Frontend
 
-## 📁 Estructura del Proyecto
+Los archivos de configuración ya están incluidos. Solo necesitas:
+
+1. **Abrir el navegador** y navegar a `index.html`
+2. **O usar un servidor local**:
+
+```bash
+# Opción 1: Python
+python -m http.server 3000
+
+# Opción 2: Node.js
+npx serve .
+
+# Opción 3: Live Server (VS Code extension)
+# Click derecho en index.html -> "Open with Live Server"
+```
+
+## 📁 Estructura de Archivos
 
 ```
 barber/
-├── index.html                 # Página principal
-├── register.html             # Registro de usuarios
-├── login.html               # Inicio de sesión
-├── client-dashboard.html     # Panel del cliente
-├── DESCRIPCION_DETALLADA.md  # Documentación técnica
-├── README.md                # Este archivo
+├── index.html              # Página principal
+├── login.html              # Página de login
+├── register.html           # Página de registro
+├── client-dashboard.html   # Dashboard del cliente
+├── barber-dashboard.html   # Dashboard del barbero
+├── admin-dashboard.html    # Dashboard del admin
 ├── css/
-│   ├── styles.css           # Estilos principales
+│   ├── styles.css          # Estilos principales
 │   ├── auth.css            # Estilos de autenticación
-│   └── dashboard.css        # Estilos del dashboard
-├── js/
-│   ├── main.js             # Funcionalidades principales
-│   ├── auth.js             # Funcionalidades de auth
-│   └── dashboard.js        # Funcionalidades del dashboard
-└── assets/
-    ├── logo.svg            # Logo de la empresa
-    ├── barber-hero.svg     # Imagen principal
-    ├── barber-1.svg        # Imagen barbero Carlos
-    ├── barber-2.svg        # Imagen barbero Miguel
-    ├── barber-3.svg        # Imagen barbero Andrés
-    └── about-barber.svg    # Imagen sección about
+│   ├── dashboard.css       # Estilos del dashboard
+│   └── api.css             # Estilos para integración API
+└── js/
+    ├── config.js           # Configuración de la aplicación
+    ├── api.js              # Cliente API para backend
+    ├── main.js             # Funcionalidades principales
+    ├── auth.js             # Funcionalidades de autenticación
+    └── appointments.js      # Gestión de citas
 ```
 
-## 🛠️ Tecnologías Utilizadas
+## 🔧 Configuración
 
-- **HTML5** - Estructura semántica y accesible
-- **CSS3** - Estilos modernos con variables CSS
-- **Vanilla JavaScript** - Funcionalidades interactivas
-- **SVG Graphics** - Imágenes vectoriales escalables
-- **Font Awesome** - Iconografía profesional
-- **Google Fonts** - Tipografía Inter
+### Variables de Entorno
 
-## ✨ Características Técnicas
+Crea un archivo `.env` en el directorio `barber/` (opcional):
 
-### Sistema de Notificaciones Avanzado
-- ✅ **Gestión inteligente** de múltiples notificaciones
-- ✅ **Animaciones fluidas** con transiciones personalizadas
-- ✅ **Auto-dismissal** programable
-- ✅ **Tipos diferenciados** (success, error, warning, info)
-- ✅ **Interacciones hover** para mejor UX
+```bash
+# Frontend Configuration
+VITE_API_URL=http://localhost:3001/api/v1
+API_TIMEOUT=10000
+DEBUG=true
+```
 
-### Optimizaciones de Rendimiento
-- ✅ **Lazy Loading** para imágenes
-- ✅ **Debounced scroll** para mejor rendimiento
-- ✅ **Preload de recursos** críticos
-- ✅ **Service Worker** para caché offline
-- ✅ **RequestAnimationFrame** para animaciones suaves
+### Configuración de la API
 
-### Accesibilidad (WCAG 2.1)
-- ✅ **Skip links** para navegación por teclado
-- ✅ **Estados de focus** visibles y mejorados
-- ✅ **Atributos ARIA** apropiados
-- ✅ **Contraste mejorado** para legibilidad
-- ✅ **Soporte para lectores de pantalla**
-- ✅ **Respeto a prefers-reduced-motion**
+El archivo `js/config.js` contiene toda la configuración necesaria:
 
-### UX/UI Avanzada
-- ✅ **Micro-interacciones** en todos los elementos
-- ✅ **Estados loading** en formularios
-- ✅ **Validación en tiempo real** con feedback visual
-- ✅ **Indicadores de progreso** en procesos multi-paso
-- ✅ **Modal de cierre de sesión** personalizado
+```javascript
+const AppConfig = {
+    API: {
+        BASE_URL: 'http://localhost:3001/api/v1',
+        TIMEOUT: 10000,
+        RETRY_ATTEMPTS: 3
+    },
+    // ... más configuración
+};
+```
 
-## 🚀 Cómo Usar
+## 🔌 Integración con la API
 
-### Instalación
-1. Clona o descarga el proyecto
-2. Abre `index.html` en tu navegador web moderno
-3. ¡Listo! No requiere configuración adicional
+### Autenticación
 
-### Navegación
-1. **Página principal** - Información general y acceso al sistema
-2. **Registro** - Crear nueva cuenta de cliente
-3. **Inicio de sesión** - Acceder con cuenta existente
-4. **Panel de cliente** - Gestionar citas y perfil personal
+```javascript
+// Login
+const response = await api.login({
+    email: 'usuario@email.com',
+    password: 'contraseña'
+});
 
-### Funcionalidades Interactivas
-- **Proceso de citas** - Flujo de 3 pasos intuitivo
-- **Gestión de citas** - Cancelar o reagendar fácilmente
-- **Sistema de notificaciones** - Feedback inmediato
-- **Navegación responsiva** - Se adapta a cualquier dispositivo
+// Registro
+const response = await api.register({
+    firstName: 'Juan',
+    lastName: 'Pérez',
+    email: 'juan@email.com',
+    password: 'contraseña',
+    // ... más datos
+});
+```
 
-## 📱 Compatibilidad
+### Gestión de Citas
 
-- ✅ **Chrome** 90+
-- ✅ **Firefox** 88+
-- ✅ **Safari** 14+
-- ✅ **Edge** 90+
-- ✅ **Móviles** - iOS Safari y Android Chrome
+```javascript
+// Crear cita
+const appointment = await api.createAppointment({
+    serviceId: 'service-id',
+    dateTime: '2024-01-15T10:00:00Z',
+    barberId: 'barber-id', // opcional
+    notes: 'Notas adicionales'
+});
 
-## 🔐 Seguridad
+// Obtener citas del usuario
+const appointments = await api.getUserAppointments({
+    status: 'PENDING',
+    dateFrom: '2024-01-01',
+    dateTo: '2024-12-31'
+});
+```
 
-- ✅ **Validación estricta** de formularios
-- ✅ **Sanitización de datos** de entrada
-- ✅ **Prevención de ataques comunes** (XSS, CSRF)
-- ✅ **Gestión segura de sesiones**
-- ✅ **Encriptación de contraseñas** (preparado para bcrypt)
+### Gestión de Servicios
+
+```javascript
+// Obtener servicios disponibles
+const services = await api.getServices({
+    isActive: true
+});
+
+// Obtener servicio específico
+const service = await api.getService('service-id');
+```
 
 ## 🎨 Personalización
 
-### Colores Principales
+### Colores y Estilos
+
+Edita las variables CSS en `css/styles.css`:
+
 ```css
 :root {
-    --primary-color: #8B4513;    /* Marrón elegante */
-    --primary-dark: #654321;     /* Marrón oscuro */
-    --accent-color: #E67E22;     /* Naranja cálido */
-    --secondary-color: #2C3E50;  /* Azul grisáceo */
+    --primary-color: #3B82F6;
+    --secondary-color: #1E40AF;
+    --accent-color: #F59E0B;
+    /* ... más variables */
 }
 ```
 
-### Fuentes
-- **Principal**: Inter (Google Fonts)
-- **Tamaños**: Responsive y escalables
-- **Pesos**: 300, 400, 500, 600, 700
+### Configuración de Funcionalidades
 
-## 📈 Próximas Características
+Modifica `js/config.js` para ajustar:
 
-### Panel de Barbero (Próximo)
-- Gestión de agenda personal
-- Registro de servicios realizados
-- Control de inventario utilizado
-- Estadísticas individuales
+- Tiempos de timeout
+- Cantidad de reintentos
+- Paginación
+- Estados de la aplicación
 
-### Panel de Administrador (Próximo)
-- Dashboard con métricas completas
-- Gestión avanzada de usuarios
-- Sistema de inventario completo
-- Generación de reportes y facturación
+## 🔒 Seguridad
 
-## 🤝 Contribución
+### Autenticación
 
-Este proyecto está diseñado para ser escalable y mantenible. Para contribuir:
+- Los tokens JWT se almacenan en localStorage
+- Se incluyen automáticamente en todas las requests
+- Renovación automática de tokens
 
-1. Mantén la estructura de archivos organizada
-2. Sigue las convenciones de nombres establecidas
-3. Documenta nuevas funcionalidades
-4. Asegura la compatibilidad cross-browser
-5. Prueba en múltiples dispositivos
+### Protección CSRF
+
+- Headers de seguridad incluidos
+- Validación de origen de requests
+
+## 📱 Responsive Design
+
+El frontend está optimizado para:
+
+- **Móvil** (320px+)
+- **Tablet** (768px+)
+- **Desktop** (1024px+)
+
+## 🛠️ Funcionalidades Implementadas
+
+### ✅ Completadas
+
+- [x] Sistema de autenticación completo
+- [x] Gestión de citas (CRUD)
+- [x] Integración con API REST
+- [x] Manejo de errores robusto
+- [x] Notificaciones en tiempo real
+- [x] Diseño responsive
+- [x] Estados de carga y feedback visual
+- [x] Validación de formularios
+- [x] Protección de rutas
+
+### 🚧 En Desarrollo
+
+- [ ] Notificaciones push
+- [ ] PWA (Progressive Web App)
+- [ ] Temas oscuro/claro
+- [ ] Internacionalización
+- [ ] Analytics
+
+## 🔍 Debugging
+
+### Consola del Navegador
+
+```javascript
+// Verificar configuración
+console.log(AppConfig);
+
+// Verificar estado de API
+console.log('API Base URL:', api.baseURL);
+console.log('Is Authenticated:', api.isAuthenticated());
+
+// Ver citas cargadas
+console.log('Appointments:', appointmentManager.appointments);
+```
+
+### Network Tab
+
+Revisa las requests HTTP en las herramientas de desarrollador:
+
+- **API Calls**: `http://localhost:3001/api/v1/*`
+- **Authentication**: Headers con Bearer token
+- **Responses**: JSON con datos o errores
+
+## 🚀 Despliegue
+
+### Desarrollo
+
+```bash
+# Servidor simple
+python -m http.server 3000
+
+# Servidor con auto-reload
+npx live-server
+```
+
+### Producción
+
+```bash
+# Construir para producción (si usas build tools)
+npm run build
+
+# Servir archivos estáticos
+npx serve -s dist -p 3000
+```
+
+## 🔧 Solución de Problemas
+
+### Error de CORS
+
+Asegúrate de que en el backend `.env`:
+
+```bash
+CORS_ORIGIN=http://localhost:3000,http://localhost:3001
+```
+
+### Error de Conexión API
+
+1. Verifica que el backend esté corriendo
+2. Comprueba la URL de la API en `js/config.js`
+3. Revisa los logs del backend
+
+### Error de Autenticación
+
+1. Limpia localStorage: `localStorage.clear()`
+2. Verifica credenciales
+3. Comprueba que el backend tenga usuarios
 
 ## 📞 Soporte
 
-Para soporte técnico o consultas sobre el proyecto:
-- Revisa la documentación técnica en `DESCRIPCION_DETALLADA.md`
-- Verifica la consola del navegador para errores
-- Asegúrate de usar un navegador moderno compatible
+Para problemas o preguntas:
 
-## 📄 Licencia
+1. Revisa los logs del navegador (F12)
+2. Verifica la configuración en `js/config.js`
+3. Comprueba que el backend esté funcionando
+4. Revisa la documentación del backend
 
-Este proyecto es propiedad de **Cavalheiro Club for Men** y está desarrollado exclusivamente para uso interno del negocio.
+## 🔄 Actualizaciones
+
+Para actualizar el frontend:
+
+1. **Hacer pull** de los últimos cambios
+2. **Limpiar cache** del navegador si hay problemas
+3. **Verificar** que todos los archivos estén actualizados
+4. **Probar** funcionalidades principales
 
 ---
 
-**Desarrollado con ❤️ para proporcionar la mejor experiencia posible a nuestros clientes.**
+**¡Disfruta usando BarberConnect! 💇‍♂️**

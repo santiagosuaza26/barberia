@@ -21,11 +21,7 @@ export const requestLogger = (req: Request, res: Response, next: NextFunction): 
     );
 
     // Call original end method
-    if (typeof encoding === 'function') {
-      return originalEnd.call(this, chunk, encoding);
-    } else {
-      return originalEnd.call(this, chunk, encoding);
-    }
+    return (originalEnd as any).call(this, chunk, encoding);
   };
 
   next();

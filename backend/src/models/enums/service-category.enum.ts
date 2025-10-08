@@ -1,11 +1,12 @@
 /**
  * Service Category Enumeration
  * Defines all possible service categories
+ * Must match Prisma enum values exactly
  */
 
 export enum ServiceCategory {
-  CORTE = 'corte',
-  BARBA = 'barba',
-  FACIAL = 'facial',
-  COMBO = 'combo',
+  CORTE = 'CORTE',
+  BARBA = 'BARBA',
+  FACIAL = 'FACIAL',
+  COMBO = 'COMBO',
 }

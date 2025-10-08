@@ -1,18 +1,19 @@
 /**
  * User Role Enumeration
  * Defines all possible user roles in the system
+ * Must match Prisma enum values exactly
  */
 
 export enum UserRole {
-  CLIENT = 'client',
-  BARBER = 'barber',
-  ADMIN = 'admin',
-  SUPER_ADMIN = 'super_admin',
+  CLIENT = 'CLIENT',
+  BARBER = 'BARBER',
+  ADMIN = 'ADMIN',
+  SUPER_ADMIN = 'SUPER_ADMIN',
 }
 
 export enum UserStatus {
-  ACTIVE = 'active',
-  INACTIVE = 'inactive',
-  SUSPENDED = 'suspended',
-  PENDING = 'pending',
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  SUSPENDED = 'SUSPENDED',
+  PENDING = 'PENDING',
 }

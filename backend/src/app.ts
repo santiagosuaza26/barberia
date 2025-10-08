@@ -5,28 +5,23 @@
 
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
-import compression from 'compression';
-import rateLimit from 'express-rate-limit';
-import { config } from '@/config/database.config';
-import { securityConfig } from '@/config/security.config';
-import { emailConfig } from '@/config/email.config';
-import { swaggerConfig } from '@/config/swagger.config';
+import { config } from './config/database.config';
+import { swaggerConfig } from './config/swagger.config';
 
 // Import routes
-import authRoutes from '@/routes/auth.routes';
-import userRoutes from '@/routes/users.routes';
-import serviceRoutes from '@/routes/services.routes';
-import appointmentRoutes from '@/routes/appointments.routes';
-import inventoryRoutes from '@/routes/inventory.routes';
-import paymentRoutes from '@/routes/payments.routes';
-import reportRoutes from '@/routes/reports.routes';
-import settingsRoutes from '@/routes/settings.routes';
+import authRoutes from './routes/auth.routes';
+import userRoutes from './routes/users.routes';
+import serviceRoutes from './routes/services.routes';
+import appointmentRoutes from './routes/appointments.routes';
+import inventoryRoutes from './routes/inventory.routes';
+import paymentRoutes from './routes/payments.routes';
+import reportRoutes from './routes/reports.routes';
+import settingsRoutes from './routes/settings.routes';
 
 // Import middleware
-import { errorHandler } from '@/middleware/error.middleware';
-import { notFoundHandler } from '@/middleware/not-found.middleware';
-import { requestLogger } from '@/middleware/logger.middleware';
+import { errorHandler } from './middleware/error.middleware';
+import { notFoundHandler } from './middleware/not-found.middleware';
+import { requestLogger } from './middleware/logger.middleware';
 
 class App {
   public app: express.Application;
@@ -39,24 +34,51 @@ class App {
   }
 
   private initializeMiddleware(): void {
-    // Security middleware
-    this.app.use(helmet(securityConfig.helmet));
-
-    // CORS configuration
-    this.app.use(cors(securityConfig.cors));
-
-    // Rate limiting
-    this.app.use(rateLimit(securityConfig.rateLimit));
-
-    // Body parsing middleware
+    // Minimal middleware setup for debugging
     this.app.use(express.json({ limit: '10mb' }));
     this.app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-    // Compression middleware
-    this.app.use(compression());
+    // Enhanced CORS configuration for local development
+    this.app.use(cors({
+      origin: function (origin, callback) {
+        // Allow requests with no origin (like mobile apps or file:// URLs)
+        if (!origin) return callback(null, true);
+
+        // Allow specific localhost origins
+        const allowedOrigins = [
+          'http://localhost:3000',
+          'http://localhost:3001',
+          'http://127.0.0.1:3000',
+          'http://127.0.0.1:3001',
+          'null' // This allows file:// protocol
+        ];
+
+        if (allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+
+        // For development, also allow any localhost origin
+        if (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+          return callback(null, true);
+        }
+
+        // Reject other origins
+        callback(new Error('Not allowed by CORS'));
+      },
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+      exposedHeaders: ['X-Total-Count', 'X-Page-Count'],
+      optionsSuccessStatus: 200 // Some legacy browsers choke on 204
+    }));
 
     // Request logging
     this.app.use(requestLogger);
+
+    // All other middlewares commented out for debugging
+    // this.app.use(helmet(securityConfig.helmet));
+    // this.app.use(rateLimit(securityConfig.rateLimit));
+    // this.app.use(compression());
 
     // Health check endpoint
     this.app.get('/health', (req, res) => {
@@ -66,6 +88,36 @@ class App {
         uptime: process.uptime(),
         version: process.env.npm_package_version || '1.0.0',
         environment: process.env.NODE_ENV || 'development'
+      });
+    });
+
+    // Test endpoint for debugging JSON parsing issues - Raw body handling
+    this.app.post('/test-json', (req, res) => {
+      let body = '';
+      req.on('data', chunk => {
+        body += chunk.toString();
+      });
+      req.on('end', () => {
+        console.log('Raw body received:', body);
+        try {
+          const parsedBody = JSON.parse(body);
+          res.status(200).json({
+            success: true,
+            message: 'JSON parsing test successful',
+            data: parsedBody,
+            rawBody: body,
+            timestamp: new Date().toISOString()
+          });
+        } catch (error) {
+          const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+          res.status(400).json({
+            success: false,
+            message: 'JSON parsing failed',
+            error: errorMessage,
+            rawBody: body,
+            timestamp: new Date().toISOString()
+          });
+        }
       });
     });
   }
