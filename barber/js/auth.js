@@ -325,7 +325,7 @@ function handleRegisterSubmit(form) {
 }
 
 // Manejar envío del formulario de login
-function handleLoginSubmit(form) {
+async function handleLoginSubmit(form) {
     const email = form.querySelector('#loginEmail').value;
     const password = form.querySelector('#loginPassword').value;
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -346,18 +346,34 @@ function handleLoginSubmit(form) {
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<div class="loading-spinner"></div> Iniciando sesión...';
 
-    // Simular autenticación
-    setTimeout(() => {
-        // Simular login exitoso (en producción, verificar credenciales)
+    try {
+        // Hacer login con la API
+        const response = await api.login({
+            email,
+            password
+        });
+
+        // Login exitoso
         showNotification('¡Inicio de sesión exitoso! Redirigiendo...', 'success');
 
-        // Simular redirección según rol
-        setTimeout(() => {
-            // Por defecto, redirigir al panel de cliente
-            window.location.href = 'client-dashboard.html';
-        }, 1500);
+        // Guardar información adicional si es necesario
+        if (response.user) {
+            localStorage.setItem('user_info', JSON.stringify(response.user));
+        }
 
-    }, 1500);
+        // Redirigir según rol después de 1 segundo
+        setTimeout(() => {
+            redirectByRole(response.user?.role || 'client');
+        }, 1000);
+
+    } catch (error) {
+        console.error('Error en login:', error);
+        showNotification(error.message || 'Error al iniciar sesión. Verifique sus credenciales.', 'error');
+    } finally {
+        // Restaurar botón
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+    }
 }
 
 // Limpiar todos los errores
@@ -517,7 +533,7 @@ function updatePasswordRequirements(password = '', confirmPassword = '') {
 }
 
 // Manejar envío del formulario de recuperación
-function handleForgotPassword(form) {
+async function handleForgotPassword(form) {
     const email = form.querySelector('#recovery-email').value;
 
     if (!email) {
@@ -530,48 +546,34 @@ function handleForgotPassword(form) {
         return;
     }
 
-    // Verificar si la cuenta está bloqueada
-    if (securityManager.isAccountLocked(email)) {
-        showNotification('Cuenta temporalmente bloqueada. Intenta más tarde.', 'error');
-        return;
-    }
-
-    // Verificar rate limiting
-    if (!securityManager.checkRateLimit(email, 'password-recovery')) {
-        showNotification('Demasiados intentos de recuperación. Intenta más tarde.', 'error');
-        return;
-    }
-
     // Mostrar loading
     const submitBtn = form.querySelector('#sendRecoveryBtn');
     const originalText = submitBtn.innerHTML;
     submitBtn.innerHTML = '<div class="loading-spinner"></div> Enviando...';
     submitBtn.disabled = true;
 
-    // Generar token de recuperación
-    const recoveryToken = passwordRecovery.generateRecoveryToken(email);
+    try {
+        // Hacer solicitud de recuperación con la API
+        const response = await api.forgotPassword(email);
 
-    // Enviar email de recuperación
-    setTimeout(() => {
-        const result = passwordRecovery.sendRecoveryEmail(email, recoveryToken);
+        showNotification('Email de recuperación enviado. Revisa tu bandeja de entrada.', 'success');
 
-        if (result.success) {
-            // Mostrar instrucciones
-            showRecoveryInstructions(email);
+        // Mostrar instrucciones
+        showRecoveryInstructions(email);
 
-            // Ocultar formulario y mostrar instrucciones
-            document.getElementById('forgot-password-step-1').style.display = 'none';
-            document.getElementById('forgot-password-step-2').style.display = 'block';
+        // Ocultar formulario y mostrar instrucciones
+        document.getElementById('forgot-password-step-1').style.display = 'none';
+        document.getElementById('forgot-password-step-2').style.display = 'block';
+        document.getElementById('recovery-email-sent').textContent = email;
 
-            document.getElementById('recovery-email-sent').textContent = email;
-        } else {
-            showNotification('Error al enviar email de recuperación.', 'error');
-        }
-
+    } catch (error) {
+        console.error('Error en recuperación:', error);
+        showNotification(error.message || 'Error al enviar email de recuperación.', 'error');
+    } finally {
         // Restaurar botón
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
-    }, 1500);
+    }
 }
 
 // Mostrar instrucciones de recuperación
@@ -581,7 +583,7 @@ function showRecoveryInstructions(email) {
 }
 
 // Manejar envío del formulario de reset
-function handleResetPassword(form) {
+async function handleResetPassword(form) {
     const urlParams = new URLSearchParams(window.location.search);
     const token = urlParams.get('token');
 
@@ -605,23 +607,9 @@ function handleResetPassword(form) {
     submitBtn.innerHTML = '<div class="loading-spinner"></div> Actualizando...';
     submitBtn.disabled = true;
 
-    // Validar token de recuperación
-    const tokenValidation = passwordRecovery.validateRecoveryToken(token);
-
-    if (!tokenValidation.valid) {
-        showNotification(tokenValidation.error, 'error');
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-        return;
-    }
-
-    // Resetear contraseña (simulación)
-    setTimeout(() => {
-        // Marcar token como usado
-        passwordRecovery.markTokenAsUsed(token);
-
-        // Desbloquear cuenta si estaba bloqueada
-        securityManager.unlockAccount(tokenValidation.email);
+    try {
+        // Hacer reset de contraseña con la API
+        const response = await api.resetPassword(token, newPassword);
 
         showNotification('Contraseña actualizada exitosamente. Ya puedes iniciar sesión.', 'success');
 
@@ -629,7 +617,15 @@ function handleResetPassword(form) {
         setTimeout(() => {
             window.location.href = 'login.html';
         }, 2000);
-    }, 1500);
+
+    } catch (error) {
+        console.error('Error en reset:', error);
+        showNotification(error.message || 'Error al actualizar contraseña.', 'error');
+    } finally {
+        // Restaurar botón
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+    }
 }
 
 // Mejorar manejo de errores de autenticación
@@ -728,8 +724,92 @@ function redirectByRole(role) {
         'super_admin': 'admin-dashboard.html'
     };
 
-    const targetRoute = roleRoutes[role] || 'index.html';
+    const targetRoute = roleRoutes[role] || 'client-dashboard.html';
     window.location.href = targetRoute;
+}
+
+// Función para verificar autenticación al cargar página
+function checkAuthentication() {
+    const currentPage = window.location.pathname.split('/').pop();
+    const protectedPages = ['client-dashboard.html', 'barber-dashboard.html', 'admin-dashboard.html'];
+    const authPages = ['login.html', 'register.html', 'forgot-password.html', 'reset-password.html'];
+
+    // Si está en página protegida pero no autenticado
+    if (protectedPages.includes(currentPage) && !api.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // Si está en página de auth pero ya autenticado
+    if (authPages.includes(currentPage) && api.isAuthenticated()) {
+        const userInfo = api.getCurrentUserInfo();
+        if (userInfo && userInfo.role) {
+            redirectByRole(userInfo.role);
+            return;
+        }
+    }
+
+    // Cargar información del usuario si está autenticado
+    if (api.isAuthenticated()) {
+        loadUserProfile();
+    }
+}
+
+// Función para cargar perfil del usuario
+async function loadUserProfile() {
+    try {
+        const userProfile = await api.getCurrentUser();
+        // Actualizar UI con información del usuario
+        updateUserInterface(userProfile);
+    } catch (error) {
+        console.error('Error al cargar perfil:', error);
+        // Si hay error, limpiar autenticación
+        api.clearAuth();
+        window.location.href = 'login.html';
+    }
+}
+
+// Función para actualizar interfaz con datos del usuario
+function updateUserInterface(user) {
+    // Actualizar elementos de la UI con información del usuario
+    const userNameElements = document.querySelectorAll('.user-name');
+    const userEmailElements = document.querySelectorAll('.user-email');
+    const userAvatarElements = document.querySelectorAll('.user-avatar');
+
+    userNameElements.forEach(el => {
+        el.textContent = `${user.firstName} ${user.lastName}`;
+    });
+
+    userEmailElements.forEach(el => {
+        el.textContent = user.email;
+    });
+
+    userAvatarElements.forEach(el => {
+        if (user.avatarUrl) {
+            el.src = user.avatarUrl;
+        }
+    });
+}
+
+// Función para cerrar sesión
+async function logout() {
+    try {
+        // Llamar logout de la API si existe el endpoint
+        // await api.logout();
+
+        // Limpiar datos locales
+        api.clearAuth();
+        localStorage.removeItem('user_info');
+        localStorage.removeItem('user_session');
+
+        // Redirigir al inicio
+        window.location.href = 'index.html';
+    } catch (error) {
+        console.error('Error en logout:', error);
+        // Forzar logout local incluso si falla la API
+        api.clearAuth();
+        window.location.href = 'index.html';
+    }
 }
 
 // Navegación móvil
@@ -752,3 +832,8 @@ function initMobileNavigation() {
         });
     }
 }
+
+// Inicializar verificación de autenticación
+document.addEventListener('DOMContentLoaded', function() {
+    checkAuthentication();
+});

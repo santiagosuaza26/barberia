@@ -1,0 +1,181 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String   @id @default(cuid())
+  firstName         String
+  lastName          String
+  email             String   @unique
+  phone             String?
+  document          String?  @unique
+  passwordHash      String
+  role              String   @default("CLIENT")
+  status            String   @default("ACTIVE")
+  avatarUrl         String?
+  emailVerified     Boolean  @default(false)
+  phoneVerified     Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now()) @updatedAt
+  lastLogin         DateTime?
+  deletedAt         DateTime?
+
+  // Relations
+  appointmentsAsClient    Appointment[] @relation("ClientAppointments")
+  appointmentsAsBarber    Appointment[] @relation("BarberAppointments")
+  inventoryMovements      InventoryMovement[]
+  payments                Payment[]
+  testimonials            Testimonial[]
+
+  @@map("users")
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  duration    Int      // minutes
+  price       Float
+  category    String
+  isActive    Boolean  @default(true)
+  imageUrl    String?
+  features    String   // JSON string for features
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  // Relations
+  appointments Appointment[]
+
+  @@map("services")
+}
+
+model Appointment {
+  id                String   @id @default(cuid())
+  clientId          String
+  barberId          String?
+  serviceId         String
+  appointmentDate   DateTime
+  status            String   @default("PENDING")
+  duration          Int      // minutes
+  price             Float
+  notes             String?
+  internalNotes     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now()) @updatedAt
+  completedAt       DateTime?
+  cancelledAt       DateTime?
+  cancellationReason String?
+
+  // Relations
+  client     User      @relation("ClientAppointments", fields: [clientId], references: [id], onDelete: Cascade)
+  barber     User?     @relation("BarberAppointments", fields: [barberId], references: [id], onDelete: SetNull)
+  service    Service   @relation(fields: [serviceId], references: [id])
+  payments   Payment[]
+  testimonials Testimonial[]
+  inventoryMovements InventoryMovement[]
+
+  @@map("appointments")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  category    String
+  sku         String   @unique
+  currentStock Int     @default(0)
+  minStock    Int      @default(5)
+  price       Float
+  supplier    String?
+  barcode     String?
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  // Relations
+  inventoryMovements InventoryMovement[]
+
+  @@map("products")
+}
+
+model InventoryMovement {
+  id            String   @id @default(cuid())
+  productId     String
+  type          String
+  quantity      Int
+  reason        String
+  userId        String
+  appointmentId String?
+  createdAt     DateTime @default(now())
+
+  // Relations
+  product     Product     @relation(fields: [productId], references: [id])
+  user        User        @relation(fields: [userId], references: [id])
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  @@map("inventory_movements")
+}
+
+model Payment {
+  id            String   @id @default(cuid())
+  appointmentId String
+  clientId      String
+  amount        Float
+  method        String
+  status        String   @default("PENDING")
+  transactionId String?
+  invoiceNumber String?
+  notes         String?
+  createdAt     DateTime @default(now())
+  completedAt   DateTime?
+
+  // Relations
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+  client      User        @relation(fields: [clientId], references: [id])
+
+  @@map("payments")
+}
+
+model Testimonial {
+  id            String   @id @default(cuid())
+  clientId      String
+  appointmentId String
+  rating        Int      // 1-5 stars
+  comment       String
+  isPublic      Boolean  @default(false)
+  isVerified    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  publishedAt   DateTime?
+
+  // Relations
+  client      User        @relation(fields: [clientId], references: [id])
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+
+  @@map("testimonials")
+}
+
+model SystemSettings {
+  id                String   @id @default(cuid())
+  businessName      String
+  address           String
+  phone             String
+  email             String
+  logoUrl           String?
+  primaryColor      String   // Hex color
+  secondaryColor    String   // Hex color
+  workingHours      String   // JSON string for BusinessHours
+  emailSettings     String   // JSON string for EmailSettings
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now()) @updatedAt
+
+  @@map("system_settings")
+}
